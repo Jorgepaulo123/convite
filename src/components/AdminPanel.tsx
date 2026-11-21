@@ -18,6 +18,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   adminCreateGuest,
   adminDeleteGuest,
+  adminDeleteFelicitation,
   adminListFelicitacoes,
   adminCreateProgramItem,
   adminCreateDrink,
@@ -273,6 +274,7 @@ export function AdminPanel({ onLogout }: AdminPanelProps) {
   const [editDrinkCategory, setEditDrinkCategory] = useState<DrinkCategory>("CERVEJA");
   const [drinkListCategory, setDrinkListCategory] = useState<"all" | DrinkCategory>("all");
   const [drinkListSearch, setDrinkListSearch] = useState("");
+  const [deletingFelicId, setDeletingFelicId] = useState<number | null>(null);
 
   const guestsQuery = useQuery({
     queryKey: ["admin-guests"],
@@ -1328,15 +1330,44 @@ export function AdminPanel({ onLogout }: AdminPanelProps) {
 
         {section === "messages" && (
           <div className="max-w-2xl">
-            <h2 className="mb-6 text-xl font-semibold">Felicitações recebidas</h2>
+            <h2 className="mb-2 text-xl font-semibold">Felicitações recebidas</h2>
+            <p className="mb-6 text-sm text-muted-foreground">
+              Remover uma mensagem tira-a desta lista e da rotação da tela.
+            </p>
             <ul className="space-y-3 text-sm">
               {(felicQuery.data ?? []).map((f) => (
-                <li key={f.id} className="glass rounded-xl px-4 py-3 text-left">
-                  <p className="font-medium text-primary">{f.guest_name}</p>
-                  <p className="mt-1 text-muted-foreground">{f.message}</p>
+                <li key={f.id} className="glass flex items-start justify-between gap-3 rounded-xl px-4 py-3 text-left">
+                  <div className="min-w-0">
+                    <p className="font-medium text-primary">{f.guest_name}</p>
+                    <p className="mt-1 text-muted-foreground">{f.message}</p>
+                  </div>
+                  <button
+                    type="button"
+                    className="shrink-0 text-xs text-destructive disabled:opacity-50"
+                    disabled={deletingFelicId === f.id}
+                    onClick={async () => {
+                      if (!window.confirm(`Eliminar a felicitação de ${f.guest_name}?`)) return;
+                      setDeletingFelicId(f.id);
+                      setErr("");
+                      try {
+                        await adminDeleteFelicitation(f.id);
+                        await qc.invalidateQueries({ queryKey: ["admin-felicitacoes"] });
+                        setMsg("Felicitação eliminada.");
+                      } catch (e) {
+                        setErr(e instanceof Error ? e.message : "Não foi possível eliminar.");
+                      } finally {
+                        setDeletingFelicId(null);
+                      }
+                    }}
+                  >
+                    {deletingFelicId === f.id ? "A eliminar…" : "Eliminar"}
+                  </button>
                 </li>
               ))}
-              {!felicQuery.data?.length && <p className="text-muted-foreground">Ainda sem mensagens.</p>}
+              {felicQuery.isLoading && <p className="text-muted-foreground">A carregar mensagens…</p>}
+              {!felicQuery.isLoading && !felicQuery.data?.length && (
+                <p className="text-muted-foreground">Ainda sem mensagens.</p>
+              )}
             </ul>
           </div>
         )}

@@ -272,6 +272,14 @@ export async function adminListFelicitacoes() {
   return parseJson<{ id: number; guest_name: string; message: string; created_at: string }[]>(res);
 }
 
+export async function adminDeleteFelicitation(id: number) {
+  const res = await fetch(apiUrl(`/api/admin/felicitacoes/${id}`), {
+    method: "DELETE",
+    headers: adminHeaders(),
+  });
+  return parseJson<void>(res);
+}
+
 export async function adminSetScreenMode(mode: ScreenMode) {
   const res = await fetch(apiUrl(`/api/admin/screen/mode/${mode}`), {
     method: "PATCH",
