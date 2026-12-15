@@ -11,19 +11,21 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as ConviteRouteImport } from './routes/convite'
+import { Route as CriarRouteImport } from './routes/criar'
+import { Route as FelicitacoesTelaRouteImport } from './routes/felicitacoes-tela'
+import { Route as GarcomRouteImport } from './routes/garcom'
 import { Route as KAdminRouteImport } from './routes/k-admin'
 import { Route as PortaRouteImport } from './routes/porta'
 import { Route as PresencasRouteImport } from './routes/presencas'
 import { Route as TelaRouteImport } from './routes/tela'
-import { Route as FelicitacoesTelaRouteImport } from './routes/felicitacoes-tela'
+import { Route as ConviteBebidasRouteImport } from './routes/convite_.bebidas'
 import { Route as ConviteFelicitacoesRouteImport } from './routes/convite_.felicitacoes'
 import { Route as ConviteFotoRouteImport } from './routes/convite_.foto'
 import { Route as ConvitePresencaRouteImport } from './routes/convite_.presenca'
 import { Route as ConvitePresenteRouteImport } from './routes/convite_.presente'
-import { Route as ConviteBebidasRouteImport } from './routes/convite_.bebidas'
-import { Route as GarcomRouteImport } from './routes/garcom'
-import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as ESlugRouteImport } from './routes/e.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +37,29 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoRoute = CatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConviteRoute = ConviteRouteImport.update({
   id: '/convite',
   path: '/convite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CriarRoute = CriarRouteImport.update({
+  id: '/criar',
+  path: '/criar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FelicitacoesTelaRoute = FelicitacoesTelaRouteImport.update({
+  id: '/felicitacoes-tela',
+  path: '/felicitacoes-tela',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GarcomRoute = GarcomRouteImport.update({
+  id: '/garcom',
+  path: '/garcom',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KAdminRoute = KAdminRouteImport.update({
@@ -60,9 +82,9 @@ const TelaRoute = TelaRouteImport.update({
   path: '/tela',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FelicitacoesTelaRoute = FelicitacoesTelaRouteImport.update({
-  id: '/felicitacoes-tela',
-  path: '/felicitacoes-tela',
+const ConviteBebidasRoute = ConviteBebidasRouteImport.update({
+  id: '/convite_/bebidas',
+  path: '/convite/bebidas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConviteFelicitacoesRoute = ConviteFelicitacoesRouteImport.update({
@@ -85,144 +107,148 @@ const ConvitePresenteRoute = ConvitePresenteRouteImport.update({
   path: '/convite/presente',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ConviteBebidasRoute = ConviteBebidasRouteImport.update({
-  id: '/convite_/bebidas',
-  path: '/convite/bebidas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GarcomRoute = GarcomRouteImport.update({
-  id: '/garcom',
-  path: '/garcom',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CatalogoRoute = CatalogoRouteImport.update({
-  id: '/catalogo',
-  path: '/catalogo',
+const ESlugRoute = ESlugRouteImport.update({
+  id: '/e/$slug',
+  path: '/e/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/catalogo': typeof CatalogoRoute
   '/convite': typeof ConviteRoute
+  '/criar': typeof CriarRoute
+  '/felicitacoes-tela': typeof FelicitacoesTelaRoute
+  '/garcom': typeof GarcomRoute
   '/k-admin': typeof KAdminRoute
   '/porta': typeof PortaRoute
   '/presencas': typeof PresencasRoute
   '/tela': typeof TelaRoute
-  '/felicitacoes-tela': typeof FelicitacoesTelaRoute
+  '/convite/bebidas': typeof ConviteBebidasRoute
   '/convite/felicitacoes': typeof ConviteFelicitacoesRoute
   '/convite/foto': typeof ConviteFotoRoute
   '/convite/presenca': typeof ConvitePresencaRoute
   '/convite/presente': typeof ConvitePresenteRoute
-  '/convite/bebidas': typeof ConviteBebidasRoute
-  '/garcom': typeof GarcomRoute
-  '/catalogo': typeof CatalogoRoute
+  '/e/$slug': typeof ESlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/catalogo': typeof CatalogoRoute
   '/convite': typeof ConviteRoute
+  '/criar': typeof CriarRoute
+  '/felicitacoes-tela': typeof FelicitacoesTelaRoute
+  '/garcom': typeof GarcomRoute
   '/k-admin': typeof KAdminRoute
   '/porta': typeof PortaRoute
   '/presencas': typeof PresencasRoute
   '/tela': typeof TelaRoute
-  '/felicitacoes-tela': typeof FelicitacoesTelaRoute
+  '/convite/bebidas': typeof ConviteBebidasRoute
   '/convite/felicitacoes': typeof ConviteFelicitacoesRoute
   '/convite/foto': typeof ConviteFotoRoute
   '/convite/presenca': typeof ConvitePresencaRoute
   '/convite/presente': typeof ConvitePresenteRoute
-  '/convite/bebidas': typeof ConviteBebidasRoute
-  '/garcom': typeof GarcomRoute
-  '/catalogo': typeof CatalogoRoute
+  '/e/$slug': typeof ESlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/catalogo': typeof CatalogoRoute
   '/convite': typeof ConviteRoute
+  '/criar': typeof CriarRoute
+  '/felicitacoes-tela': typeof FelicitacoesTelaRoute
+  '/garcom': typeof GarcomRoute
   '/k-admin': typeof KAdminRoute
   '/porta': typeof PortaRoute
   '/presencas': typeof PresencasRoute
   '/tela': typeof TelaRoute
-  '/felicitacoes-tela': typeof FelicitacoesTelaRoute
+  '/convite_/bebidas': typeof ConviteBebidasRoute
   '/convite_/felicitacoes': typeof ConviteFelicitacoesRoute
   '/convite_/foto': typeof ConviteFotoRoute
   '/convite_/presenca': typeof ConvitePresencaRoute
   '/convite_/presente': typeof ConvitePresenteRoute
-  '/convite_/bebidas': typeof ConviteBebidasRoute
-  '/garcom': typeof GarcomRoute
-  '/catalogo': typeof CatalogoRoute
+  '/e/$slug': typeof ESlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
+    | '/catalogo'
     | '/convite'
+    | '/criar'
+    | '/felicitacoes-tela'
+    | '/garcom'
     | '/k-admin'
     | '/porta'
     | '/presencas'
     | '/tela'
-    | '/felicitacoes-tela'
+    | '/convite/bebidas'
     | '/convite/felicitacoes'
     | '/convite/foto'
     | '/convite/presenca'
     | '/convite/presente'
-    | '/convite/bebidas'
-    | '/garcom'
-    | '/catalogo'
+    | '/e/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
+    | '/catalogo'
     | '/convite'
+    | '/criar'
+    | '/felicitacoes-tela'
+    | '/garcom'
     | '/k-admin'
     | '/porta'
     | '/presencas'
     | '/tela'
-    | '/felicitacoes-tela'
+    | '/convite/bebidas'
     | '/convite/felicitacoes'
     | '/convite/foto'
     | '/convite/presenca'
     | '/convite/presente'
-    | '/convite/bebidas'
-    | '/garcom'
-    | '/catalogo'
+    | '/e/$slug'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/catalogo'
     | '/convite'
+    | '/criar'
+    | '/felicitacoes-tela'
+    | '/garcom'
     | '/k-admin'
     | '/porta'
     | '/presencas'
     | '/tela'
-    | '/felicitacoes-tela'
+    | '/convite_/bebidas'
     | '/convite_/felicitacoes'
     | '/convite_/foto'
     | '/convite_/presenca'
     | '/convite_/presente'
-    | '/convite_/bebidas'
-    | '/garcom'
-    | '/catalogo'
+    | '/e/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  CatalogoRoute: typeof CatalogoRoute
   ConviteRoute: typeof ConviteRoute
+  CriarRoute: typeof CriarRoute
+  FelicitacoesTelaRoute: typeof FelicitacoesTelaRoute
+  GarcomRoute: typeof GarcomRoute
   KAdminRoute: typeof KAdminRoute
   PortaRoute: typeof PortaRoute
   PresencasRoute: typeof PresencasRoute
   TelaRoute: typeof TelaRoute
-  FelicitacoesTelaRoute: typeof FelicitacoesTelaRoute
+  ConviteBebidasRoute: typeof ConviteBebidasRoute
   ConviteFelicitacoesRoute: typeof ConviteFelicitacoesRoute
   ConviteFotoRoute: typeof ConviteFotoRoute
   ConvitePresencaRoute: typeof ConvitePresencaRoute
   ConvitePresenteRoute: typeof ConvitePresenteRoute
-  ConviteBebidasRoute: typeof ConviteBebidasRoute
-  GarcomRoute: typeof GarcomRoute
-  CatalogoRoute: typeof CatalogoRoute
+  ESlugRoute: typeof ESlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -241,11 +267,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo': {
+      id: '/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/convite': {
       id: '/convite'
       path: '/convite'
       fullPath: '/convite'
       preLoaderRoute: typeof ConviteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/criar': {
+      id: '/criar'
+      path: '/criar'
+      fullPath: '/criar'
+      preLoaderRoute: typeof CriarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/felicitacoes-tela': {
+      id: '/felicitacoes-tela'
+      path: '/felicitacoes-tela'
+      fullPath: '/felicitacoes-tela'
+      preLoaderRoute: typeof FelicitacoesTelaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garcom': {
+      id: '/garcom'
+      path: '/garcom'
+      fullPath: '/garcom'
+      preLoaderRoute: typeof GarcomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/k-admin': {
@@ -276,11 +330,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TelaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/felicitacoes-tela': {
-      id: '/felicitacoes-tela'
-      path: '/felicitacoes-tela'
-      fullPath: '/felicitacoes-tela'
-      preLoaderRoute: typeof FelicitacoesTelaRouteImport
+    '/convite_/bebidas': {
+      id: '/convite_/bebidas'
+      path: '/convite/bebidas'
+      fullPath: '/convite/bebidas'
+      preLoaderRoute: typeof ConviteBebidasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/convite_/felicitacoes': {
@@ -311,25 +365,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConvitePresenteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/convite_/bebidas': {
-      id: '/convite_/bebidas'
-      path: '/convite/bebidas'
-      fullPath: '/convite/bebidas'
-      preLoaderRoute: typeof ConviteBebidasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/garcom': {
-      id: '/garcom'
-      path: '/garcom'
-      fullPath: '/garcom'
-      preLoaderRoute: typeof GarcomRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/catalogo': {
-      id: '/catalogo'
-      path: '/catalogo'
-      fullPath: '/catalogo'
-      preLoaderRoute: typeof CatalogoRouteImport
+    '/e/$slug': {
+      id: '/e/$slug'
+      path: '/e/$slug'
+      fullPath: '/e/$slug'
+      preLoaderRoute: typeof ESlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -338,20 +378,32 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  CatalogoRoute: CatalogoRoute,
   ConviteRoute: ConviteRoute,
+  CriarRoute: CriarRoute,
+  FelicitacoesTelaRoute: FelicitacoesTelaRoute,
+  GarcomRoute: GarcomRoute,
   KAdminRoute: KAdminRoute,
   PortaRoute: PortaRoute,
   PresencasRoute: PresencasRoute,
   TelaRoute: TelaRoute,
-  FelicitacoesTelaRoute: FelicitacoesTelaRoute,
+  ConviteBebidasRoute: ConviteBebidasRoute,
   ConviteFelicitacoesRoute: ConviteFelicitacoesRoute,
   ConviteFotoRoute: ConviteFotoRoute,
   ConvitePresencaRoute: ConvitePresencaRoute,
   ConvitePresenteRoute: ConvitePresenteRoute,
-  ConviteBebidasRoute: ConviteBebidasRoute,
-  GarcomRoute: GarcomRoute,
-  CatalogoRoute: CatalogoRoute,
+  ESlugRoute: ESlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

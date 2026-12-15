@@ -8,6 +8,16 @@ No lado da tela iremos entrar com a URL, uculte o adm.
 
 This project was built with [Lovable](https://lovable.dev).
 
+## Criar convites
+
+Na página inicial, escolha **Criar o meu convite** para criar um convite de casamento, graduação ou aniversário.
+Configure os dados, o tema, o programa e as informações para os convidados; depois partilhe o endereço público gerado.
+As confirmações de presença ficam disponíveis na página de edição do próprio convite.
+
+Não é necessária uma conta nem um painel administrativo. Ao criar o convite, é gerada uma chave privada de edição:
+fica guardada no navegador usado e deve ser conservada para editar a partir de outro dispositivo. Não partilhe essa
+chave com os convidados. Os dados e confirmações são guardados pela API em `convite-api`.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5b50dd32-cc9b-4319-bbc8-be3d0980d820).

@@ -25,7 +25,11 @@ export type CheckinResult = {
   message: string;
 };
 
-export type PresentGuest = { name: string; table?: string | null; checked_in_at: string };
+export type PresentGuest = {
+  name: string;
+  table?: string | null;
+  checked_in_at: string;
+};
 
 export type AttendanceStats = {
   total_guests: number;
@@ -50,7 +54,12 @@ export type CheckinRoster = {
 
 export type GalleryItem = { id: number; url: string; sort_order: number };
 
-export type ProgramItem = { id: number; title: string; time: string; sort_order: number };
+export type ProgramItem = {
+  id: number;
+  title: string;
+  time: string;
+  sort_order: number;
+};
 
 export type Drink = {
   id: number;
@@ -76,6 +85,40 @@ export type DrinkOrder = {
 };
 
 export type EventInfo = { event_date: string };
+
+export type InvitationEventType = "wedding" | "graduation" | "birthday";
+export type InvitationTheme = "gold" | "rose" | "blue";
+
+export type InvitationProgramItem = { title: string; time: string };
+
+export type InvitationEvent = {
+  event_type: InvitationEventType;
+  title: string;
+  hosts: string;
+  event_date: string | null;
+  event_time: string | null;
+  venue: string | null;
+  map_url: string | null;
+  description: string | null;
+  theme: InvitationTheme;
+  hero_image: string | null;
+  program: InvitationProgramItem[];
+  gift_info: string | null;
+  rsvp_enabled: boolean;
+  slug: string;
+};
+
+export type InvitationEventInput = Omit<InvitationEvent, "slug">;
+
+export type InvitationRsvp = {
+  id: number;
+  guest_name: string;
+  attending: boolean;
+  party_size: number;
+  contact: string | null;
+  message: string | null;
+  created_at: string;
+};
 
 export type ScreenMode = "live" | "photos" | "dance" | "brindes";
 
@@ -104,9 +147,12 @@ async function parseJson<T>(res: Response): Promise<T> {
   if (!res.ok) {
     let detail = res.statusText;
     try {
-      const body = (await res.json()) as { detail?: string | { msg: string }[] };
+      const body = (await res.json()) as {
+        detail?: string | { msg: string }[];
+      };
       if (typeof body.detail === "string") detail = body.detail;
-      else if (Array.isArray(body.detail) && body.detail[0]?.msg) detail = body.detail[0].msg;
+      else if (Array.isArray(body.detail) && body.detail[0]?.msg)
+        detail = body.detail[0].msg;
     } catch {
       /* ignore */
     }
@@ -121,7 +167,9 @@ export function mediaUrl(path: string) {
   return apiUrl(path);
 }
 
-export async function fetchGuestByCode(code: string): Promise<Guest | undefined> {
+export async function fetchGuestByCode(
+  code: string,
+): Promise<Guest | undefined> {
   const normalized = normalizeGuestCode(code);
   if (!isValidGuestCode(normalized)) return undefined;
   const res = await fetch(apiUrl(`/api/guests/by-code/${normalized}`));
@@ -129,7 +177,9 @@ export async function fetchGuestByCode(code: string): Promise<Guest | undefined>
   return parseJson<Guest>(res);
 }
 
-export async function registerDoorCheckin(code: string): Promise<CheckinResult> {
+export async function registerDoorCheckin(
+  code: string,
+): Promise<CheckinResult> {
   const normalized = normalizeGuestCode(code);
   const res = await fetch(apiUrl(`/api/checkin`), {
     method: "POST",
@@ -139,7 +189,9 @@ export async function registerDoorCheckin(code: string): Promise<CheckinResult> 
   return parseJson<CheckinResult>(res);
 }
 
-export async function unregisterDoorCheckin(code: string): Promise<CheckinResult> {
+export async function unregisterDoorCheckin(
+  code: string,
+): Promise<CheckinResult> {
   const normalized = normalizeGuestCode(code);
   const res = await fetch(apiUrl(`/api/checkin/uncheck`), {
     method: "POST",
@@ -200,7 +252,10 @@ export async function uploadGuestPhoto(code: string, file: File) {
   const fd = new FormData();
   fd.append("code", code);
   fd.append("file", file);
-  const res = await fetch(apiUrl(`/api/guest-photos`), { method: "POST", body: fd });
+  const res = await fetch(apiUrl(`/api/guest-photos`), {
+    method: "POST",
+    body: fd,
+  });
   return parseJson<{ ok: boolean; id: number; url: string }>(res);
 }
 
@@ -210,7 +265,9 @@ export async function fetchGallery(): Promise<GalleryItem[]> {
 }
 
 export async function adminListGuests(): Promise<GuestAdmin[]> {
-  const res = await fetch(apiUrl(`/api/admin/guests`), { headers: adminHeaders() });
+  const res = await fetch(apiUrl(`/api/admin/guests`), {
+    headers: adminHeaders(),
+  });
   return parseJson<GuestAdmin[]>(res);
 }
 
@@ -223,14 +280,24 @@ export async function adminCreateGuest(
   const res = await fetch(apiUrl(`/api/admin/guests`), {
     method: "POST",
     headers: { "Content-Type": "application/json", ...adminHeaders() },
-    body: JSON.stringify({ name, contact, table: table || null, party_size: partySize }),
+    body: JSON.stringify({
+      name,
+      contact,
+      table: table || null,
+      party_size: partySize,
+    }),
   });
   return parseJson<GuestAdmin>(res);
 }
 
 export async function adminUpdateGuest(
   id: number,
-  patch: { name?: string; contact?: string; table?: string | null; party_size?: number },
+  patch: {
+    name?: string;
+    contact?: string;
+    table?: string | null;
+    party_size?: number;
+  },
 ) {
   const res = await fetch(apiUrl(`/api/admin/guests/${id}`), {
     method: "PATCH",
@@ -268,8 +335,12 @@ export async function adminDeleteGalleryItem(id: number) {
 }
 
 export async function adminListFelicitacoes() {
-  const res = await fetch(apiUrl(`/api/admin/felicitacoes`), { headers: adminHeaders() });
-  return parseJson<{ id: number; guest_name: string; message: string; created_at: string }[]>(res);
+  const res = await fetch(apiUrl(`/api/admin/felicitacoes`), {
+    headers: adminHeaders(),
+  });
+  return parseJson<
+    { id: number; guest_name: string; message: string; created_at: string }[]
+  >(res);
 }
 
 export async function adminDeleteFelicitation(id: number) {
@@ -323,13 +394,19 @@ export async function fetchProgram(): Promise<ProgramItem[]> {
   return parseJson<ProgramItem[]>(res);
 }
 
-export async function fetchDrinksCatalog(category?: DrinkCategory): Promise<Drink[]> {
+export async function fetchDrinksCatalog(
+  category?: DrinkCategory,
+): Promise<Drink[]> {
   const q = category ? `?category=${encodeURIComponent(category)}` : "";
   const res = await fetch(apiUrl(`/api/drinks${q}`));
   return parseJson<Drink[]>(res);
 }
 
-export async function submitDrinkOrder(code: string, drinkId: number, quantity: number) {
+export async function submitDrinkOrder(
+  code: string,
+  drinkId: number,
+  quantity: number,
+) {
   const normalized = normalizeGuestCode(code);
   const res = await fetch(apiUrl(`/api/drink-orders`), {
     method: "POST",
@@ -345,7 +422,10 @@ export async function fetchStaffDrinkOrders(status?: DrinkOrderStatus) {
   return parseJson<DrinkOrder[]>(res);
 }
 
-export async function updateDrinkOrderStatus(orderId: number, status: DrinkOrderStatus) {
+export async function updateDrinkOrderStatus(
+  orderId: number,
+  status: DrinkOrderStatus,
+) {
   const res = await fetch(apiUrl(`/api/drink-orders/${orderId}/status`), {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
@@ -355,7 +435,9 @@ export async function updateDrinkOrderStatus(orderId: number, status: DrinkOrder
 }
 
 export async function adminListDrinks(): Promise<Drink[]> {
-  const res = await fetch(apiUrl(`/api/admin/drinks`), { headers: adminHeaders() });
+  const res = await fetch(apiUrl(`/api/admin/drinks`), {
+    headers: adminHeaders(),
+  });
   return parseJson<Drink[]>(res);
 }
 
@@ -391,7 +473,12 @@ export async function adminUploadDrinkPhoto(id: number, photo: File) {
 
 export async function adminUpdateDrink(
   id: number,
-  patch: { name?: string; category?: DrinkCategory; quantity?: number; active?: boolean },
+  patch: {
+    name?: string;
+    category?: DrinkCategory;
+    quantity?: number;
+    active?: boolean;
+  },
 ) {
   const res = await fetch(apiUrl(`/api/admin/drinks/${id}`), {
     method: "PATCH",
@@ -412,6 +499,88 @@ export async function adminDeleteDrink(id: number) {
 export async function fetchEventInfo(): Promise<EventInfo> {
   const res = await fetch(apiUrl(`/api/event`));
   return parseJson<EventInfo>(res);
+}
+
+export async function createInvitation(input: InvitationEventInput) {
+  const res = await fetch(apiUrl("/api/events"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return parseJson<InvitationEvent & { edit_key: string }>(res);
+}
+
+export async function fetchInvitation(slug: string): Promise<InvitationEvent> {
+  const res = await fetch(apiUrl(`/api/events/${encodeURIComponent(slug)}`));
+  return parseJson<InvitationEvent>(res);
+}
+
+export async function updateInvitation(
+  slug: string,
+  editKey: string,
+  patch: Partial<InvitationEventInput>,
+): Promise<InvitationEvent> {
+  const res = await fetch(apiUrl(`/api/events/${encodeURIComponent(slug)}`), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Event-Edit-Key": editKey,
+    },
+    body: JSON.stringify(patch),
+  });
+  return parseJson<InvitationEvent>(res);
+}
+
+export async function uploadInvitationImage(
+  slug: string,
+  editKey: string,
+  file: File,
+) {
+  const fd = new FormData();
+  fd.append("file", file);
+  const res = await fetch(
+    apiUrl(`/api/events/${encodeURIComponent(slug)}/image`),
+    {
+      method: "POST",
+      headers: { "X-Event-Edit-Key": editKey },
+      body: fd,
+    },
+  );
+  return parseJson<InvitationEvent>(res);
+}
+
+export async function submitInvitationRsvp(
+  slug: string,
+  input: {
+    guest_name: string;
+    attending: boolean;
+    party_size: number;
+    contact?: string;
+    message?: string;
+  },
+) {
+  const res = await fetch(
+    apiUrl(`/api/events/${encodeURIComponent(slug)}/rsvps`),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+  );
+  return parseJson<InvitationRsvp>(res);
+}
+
+export async function fetchInvitationRsvps(
+  slug: string,
+  editKey: string,
+): Promise<InvitationRsvp[]> {
+  const res = await fetch(
+    apiUrl(`/api/events/${encodeURIComponent(slug)}/rsvps`),
+    {
+      headers: { "X-Event-Edit-Key": editKey },
+    },
+  );
+  return parseJson<InvitationRsvp[]>(res);
 }
 
 export async function adminUpdateEventInfo(event_date: string) {
@@ -453,13 +622,19 @@ export async function adminDeleteProgramItem(id: number) {
 }
 
 export async function fetchRecentFelicitacoes(limit = 3) {
-  const res = await fetch(apiUrl(`/api/screen/recent-felicitacoes?limit=${limit}`));
+  const res = await fetch(
+    apiUrl(`/api/screen/recent-felicitacoes?limit=${limit}`),
+  );
   return parseJson<{ id: number; guest_name: string; message: string }[]>(res);
 }
 
 export async function adminListGuestPhotos() {
-  const res = await fetch(apiUrl(`/api/admin/guest-photos`), { headers: adminHeaders() });
-  return parseJson<{ id: number; guest_name: string; url: string; created_at: string }[]>(res);
+  const res = await fetch(apiUrl(`/api/admin/guest-photos`), {
+    headers: adminHeaders(),
+  });
+  return parseJson<
+    { id: number; guest_name: string; url: string; created_at: string }[]
+  >(res);
 }
 
 export async function fetchScreenState() {
