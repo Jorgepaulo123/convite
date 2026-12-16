@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
+import { AccountNavigation } from "@/components/AccountNavigation";
 import {
   createInvitation,
   deleteInvitationGalleryImage,
@@ -299,9 +300,12 @@ function CreateInvitationPage() {
   return (
     <main className="min-h-screen bg-background px-4 py-10 text-foreground">
       <div className="mx-auto max-w-3xl">
-        <Link to="/" className="text-sm text-primary hover:underline">
-          ← Início
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" className="text-sm text-primary hover:underline">
+            ← Início
+          </Link>
+          <AccountNavigation />
+        </div>
         <header className="my-7">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
             {slug ? "Editar convite" : "Criador de convites"}

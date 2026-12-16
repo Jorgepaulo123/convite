@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Cake, GraduationCap, Heart, Sparkles } from "lucide-react";
+import { AccountNavigation } from "@/components/AccountNavigation";
 import { shareMetaTags } from "@/lib/site-meta";
 
 export const Route = createFileRoute("/")({
@@ -29,14 +30,9 @@ function HomePage() {
   return (
     <main className="min-h-screen bg-background px-5 py-16 text-foreground">
       <div className="mx-auto max-w-5xl">
-        <nav className="mb-10 flex justify-end">
-          <Link
-            to="/conta"
-            className="text-sm font-semibold text-primary hover:underline"
-          >
-            Entrar / Criar conta
-          </Link>
-        </nav>
+        <div className="mb-10 flex justify-end">
+          <AccountNavigation />
+        </div>
         <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary">
             <Sparkles />
@@ -61,6 +57,7 @@ function HomePage() {
         </div>
 
         <section
+          id="tipos-evento"
           className="mt-16 grid gap-5 md:grid-cols-3"
           aria-label="Tipos de evento"
         >

@@ -13,7 +13,8 @@ This project was built with [Lovable](https://lovable.dev).
 Registe-se ou entre em **A minha conta** para criar e gerir convites de casamento, graduação ou aniversário.
 Configure os dados, o tema, o programa e as informações para os convidados; depois partilhe o endereço público gerado.
 Adicione uma imagem de capa e até 30 imagens à galeria. A galeria aparece no convite público, e as confirmações de
-presença ficam disponíveis na sua conta.
+presença ficam disponíveis na sua conta. Depois de entrar, o painel e o menu da conta permitem voltar aos convites
+sem iniciar sessão novamente no mesmo navegador.
 
 Não existe painel administrativo separado. As palavras-passe são armazenadas com hash e os convites ficam associados à
 conta que os criou. Os convites anteriores à funcionalidade de contas continuam acessíveis pela respetiva chave de
