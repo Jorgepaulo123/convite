@@ -10,13 +10,14 @@ This project was built with [Lovable](https://lovable.dev).
 
 ## Criar convites
 
-Na página inicial, escolha **Criar o meu convite** para criar um convite de casamento, graduação ou aniversário.
+Registe-se ou entre em **A minha conta** para criar e gerir convites de casamento, graduação ou aniversário.
 Configure os dados, o tema, o programa e as informações para os convidados; depois partilhe o endereço público gerado.
-As confirmações de presença ficam disponíveis na página de edição do próprio convite.
+Adicione uma imagem de capa e até 30 imagens à galeria. A galeria aparece no convite público, e as confirmações de
+presença ficam disponíveis na sua conta.
 
-Não é necessária uma conta nem um painel administrativo. Ao criar o convite, é gerada uma chave privada de edição:
-fica guardada no navegador usado e deve ser conservada para editar a partir de outro dispositivo. Não partilhe essa
-chave com os convidados. Os dados e confirmações são guardados pela API em `convite-api`.
+Não existe painel administrativo separado. As palavras-passe são armazenadas com hash e os convites ficam associados à
+conta que os criou. Os convites anteriores à funcionalidade de contas continuam acessíveis pela respetiva chave de
+edição. Os dados e confirmações são guardados pela API em `convite-api`.
 
 ## Build with Lovable
 

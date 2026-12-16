@@ -41,5 +41,6 @@ describe("App routing", () => {
     expect(router.matchRoutes("/e/ana-e-paulo-ab12cd").at(-1)?.routeId).toBe(
       "/e/$slug",
     );
+    expect(router.matchRoutes("/conta").at(-1)?.routeId).toBe("/conta");
   });
 });

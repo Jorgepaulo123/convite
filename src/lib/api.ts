@@ -1,4 +1,9 @@
 import type { DrinkCategory } from "@/lib/drink-categories";
+import {
+  clearAccountToken,
+  getAccountToken,
+  storeAccountToken,
+} from "@/lib/account-auth";
 
 export type Guest = {
   code: string;
@@ -90,6 +95,11 @@ export type InvitationEventType = "wedding" | "graduation" | "birthday";
 export type InvitationTheme = "gold" | "rose" | "blue";
 
 export type InvitationProgramItem = { title: string; time: string };
+export type InvitationGalleryImage = {
+  id: number;
+  url: string;
+  sort_order: number;
+};
 
 export type InvitationEvent = {
   event_type: InvitationEventType;
@@ -102,13 +112,14 @@ export type InvitationEvent = {
   description: string | null;
   theme: InvitationTheme;
   hero_image: string | null;
+  gallery: InvitationGalleryImage[];
   program: InvitationProgramItem[];
   gift_info: string | null;
   rsvp_enabled: boolean;
   slug: string;
 };
 
-export type InvitationEventInput = Omit<InvitationEvent, "slug">;
+export type InvitationEventInput = Omit<InvitationEvent, "slug" | "gallery">;
 
 export type InvitationRsvp = {
   id: number;
@@ -118,6 +129,26 @@ export type InvitationRsvp = {
   contact: string | null;
   message: string | null;
   created_at: string;
+};
+
+export type Account = {
+  id: number;
+  display_name: string;
+  email: string;
+};
+
+export type AccountEvent = {
+  slug: string;
+  title: string;
+  event_type: InvitationEventType;
+  event_date: string | null;
+};
+
+type AccountAuthResponse = {
+  access_token: string;
+  token_type: "bearer";
+  expires_in: number;
+  account: Account;
 };
 
 export type ScreenMode = "live" | "photos" | "dance" | "brindes";
@@ -160,6 +191,72 @@ async function parseJson<T>(res: Response): Promise<T> {
   }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
+}
+
+function accountHeaders(): HeadersInit {
+  const token = getAccountToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+function invitationEditHeaders(editKey?: string): HeadersInit {
+  return {
+    ...accountHeaders(),
+    ...(editKey ? { "X-Event-Edit-Key": editKey } : {}),
+  };
+}
+
+async function saveAccountSession(res: Response): Promise<Account> {
+  const session = await parseJson<AccountAuthResponse>(res);
+  storeAccountToken(session.access_token);
+  return session.account;
+}
+
+export async function registerAccount(input: {
+  display_name: string;
+  email: string;
+  password: string;
+}): Promise<Account> {
+  const res = await fetch(apiUrl("/api/auth/register"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return saveAccountSession(res);
+}
+
+export async function loginAccount(input: {
+  email: string;
+  password: string;
+}): Promise<Account> {
+  const res = await fetch(apiUrl("/api/auth/login"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return saveAccountSession(res);
+}
+
+export async function fetchCurrentAccount(): Promise<Account> {
+  const res = await fetch(apiUrl("/api/auth/me"), {
+    headers: accountHeaders(),
+  });
+  return parseJson<Account>(res);
+}
+
+export async function fetchAccountEvents(): Promise<AccountEvent[]> {
+  const res = await fetch(apiUrl("/api/auth/events"), {
+    headers: accountHeaders(),
+  });
+  return parseJson<AccountEvent[]>(res);
+}
+
+export async function logoutAccount(): Promise<void> {
+  const res = await fetch(apiUrl("/api/auth/logout"), {
+    method: "POST",
+    headers: accountHeaders(),
+  });
+  await parseJson<void>(res);
+  clearAccountToken();
 }
 
 export function mediaUrl(path: string) {
@@ -504,10 +601,10 @@ export async function fetchEventInfo(): Promise<EventInfo> {
 export async function createInvitation(input: InvitationEventInput) {
   const res = await fetch(apiUrl("/api/events"), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...accountHeaders() },
     body: JSON.stringify(input),
   });
-  return parseJson<InvitationEvent & { edit_key: string }>(res);
+  return parseJson<InvitationEvent>(res);
 }
 
 export async function fetchInvitation(slug: string): Promise<InvitationEvent> {
@@ -524,7 +621,7 @@ export async function updateInvitation(
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
-      "X-Event-Edit-Key": editKey,
+      ...invitationEditHeaders(editKey),
     },
     body: JSON.stringify(patch),
   });
@@ -542,11 +639,44 @@ export async function uploadInvitationImage(
     apiUrl(`/api/events/${encodeURIComponent(slug)}/image`),
     {
       method: "POST",
-      headers: { "X-Event-Edit-Key": editKey },
+      headers: invitationEditHeaders(editKey),
       body: fd,
     },
   );
   return parseJson<InvitationEvent>(res);
+}
+
+export async function uploadInvitationGalleryImage(
+  slug: string,
+  editKey: string,
+  file: File,
+): Promise<InvitationGalleryImage> {
+  const fd = new FormData();
+  fd.append("file", file);
+  const res = await fetch(
+    apiUrl(`/api/events/${encodeURIComponent(slug)}/gallery`),
+    {
+      method: "POST",
+      headers: invitationEditHeaders(editKey),
+      body: fd,
+    },
+  );
+  return parseJson<InvitationGalleryImage>(res);
+}
+
+export async function deleteInvitationGalleryImage(
+  slug: string,
+  editKey: string,
+  imageId: number,
+): Promise<void> {
+  const res = await fetch(
+    apiUrl(`/api/events/${encodeURIComponent(slug)}/gallery/${imageId}`),
+    {
+      method: "DELETE",
+      headers: invitationEditHeaders(editKey),
+    },
+  );
+  return parseJson<void>(res);
 }
 
 export async function submitInvitationRsvp(
@@ -577,7 +707,7 @@ export async function fetchInvitationRsvps(
   const res = await fetch(
     apiUrl(`/api/events/${encodeURIComponent(slug)}/rsvps`),
     {
-      headers: { "X-Event-Edit-Key": editKey },
+      headers: invitationEditHeaders(editKey),
     },
   );
   return parseJson<InvitationRsvp[]>(res);

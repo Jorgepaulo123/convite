@@ -29,6 +29,14 @@ function HomePage() {
   return (
     <main className="min-h-screen bg-background px-5 py-16 text-foreground">
       <div className="mx-auto max-w-5xl">
+        <nav className="mb-10 flex justify-end">
+          <Link
+            to="/conta"
+            className="text-sm font-semibold text-primary hover:underline"
+          >
+            Entrar / Criar conta
+          </Link>
+        </nav>
         <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary">
             <Sparkles />
@@ -68,7 +76,8 @@ function HomePage() {
         </section>
 
         <p className="mt-12 text-center text-sm text-muted-foreground">
-          Sem painel administrativo e sem necessidade de criar conta.
+          Sem painel administrativo: os seus convites ficam guardados na sua
+          conta.
         </p>
       </div>
     </main>

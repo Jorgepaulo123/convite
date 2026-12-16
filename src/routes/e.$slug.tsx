@@ -179,6 +179,36 @@ function PublicInvitationPage() {
             </section>
           )}
 
+          {event.gallery.length > 0 && (
+            <section>
+              <h2
+                className="text-center text-2xl font-semibold"
+                style={{ color: theme.accent }}
+              >
+                Galeria
+              </h2>
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {event.gallery.map((image, index) => (
+                  <a
+                    key={image.id}
+                    href={mediaUrl(image.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="overflow-hidden rounded-2xl focus:outline-none focus:ring-2"
+                    aria-label={`Abrir imagem ${index + 1} da galeria`}
+                  >
+                    <img
+                      src={mediaUrl(image.url)}
+                      alt={`Imagem ${index + 1} de ${event.title}`}
+                      loading="lazy"
+                      className="aspect-square w-full object-cover transition duration-300 hover:scale-105"
+                    />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           {event.rsvp_enabled && (
             <section className="rounded-3xl bg-white/5 p-5 sm:p-7">
               <h2

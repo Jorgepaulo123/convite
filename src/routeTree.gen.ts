@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as ContaRouteImport } from './routes/conta'
 import { Route as ConviteRouteImport } from './routes/convite'
 import { Route as CriarRouteImport } from './routes/criar'
 import { Route as FelicitacoesTelaRouteImport } from './routes/felicitacoes-tela'
@@ -40,6 +41,11 @@ const AdminRoute = AdminRouteImport.update({
 const CatalogoRoute = CatalogoRouteImport.update({
   id: '/catalogo',
   path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConviteRoute = ConviteRouteImport.update({
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/catalogo': typeof CatalogoRoute
+  '/conta': typeof ContaRoute
   '/convite': typeof ConviteRoute
   '/criar': typeof CriarRoute
   '/felicitacoes-tela': typeof FelicitacoesTelaRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/catalogo': typeof CatalogoRoute
+  '/conta': typeof ContaRoute
   '/convite': typeof ConviteRoute
   '/criar': typeof CriarRoute
   '/felicitacoes-tela': typeof FelicitacoesTelaRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/catalogo': typeof CatalogoRoute
+  '/conta': typeof ContaRoute
   '/convite': typeof ConviteRoute
   '/criar': typeof CriarRoute
   '/felicitacoes-tela': typeof FelicitacoesTelaRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/catalogo'
+    | '/conta'
     | '/convite'
     | '/criar'
     | '/felicitacoes-tela'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/catalogo'
+    | '/conta'
     | '/convite'
     | '/criar'
     | '/felicitacoes-tela'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/catalogo'
+    | '/conta'
     | '/convite'
     | '/criar'
     | '/felicitacoes-tela'
@@ -235,6 +247,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   CatalogoRoute: typeof CatalogoRoute
+  ContaRoute: typeof ContaRoute
   ConviteRoute: typeof ConviteRoute
   CriarRoute: typeof CriarRoute
   FelicitacoesTelaRoute: typeof FelicitacoesTelaRoute
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       path: '/catalogo'
       fullPath: '/catalogo'
       preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/convite': {
@@ -379,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   CatalogoRoute: CatalogoRoute,
+  ContaRoute: ContaRoute,
   ConviteRoute: ConviteRoute,
   CriarRoute: CriarRoute,
   FelicitacoesTelaRoute: FelicitacoesTelaRoute,
